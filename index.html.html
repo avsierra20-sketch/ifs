@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Field Services — Precision. Power. Performance.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap');
+
+/* FALLBACK FONT STACK — works even if Google Fonts blocked */
+:root {
+  --font-display: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Barlow', 'Segoe UI', Arial, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #8B6A28;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #181818;
+  --dark3: #222222;
+  --white: #F5F0E8;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.012) 2px,rgba(255,255,255,0.012) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 6vw 3rem;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 10% 80%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    #0A0A0A;
+}
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 70% 50%, black 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 80% at 70% 50%, black 0%, transparent 80%);
+}
+.hero-tag {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  color: var(--white);
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+.hero h1 span { color: var(--gold); display: block; }
+.hero-sub {
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: rgba(245,240,232,0.6);
+  max-width: 520px;
+  margin: 2rem 0 2.5rem;
+  font-weight: 300;
+  line-height: 1.8;
+  position: relative;
+  z-index: 2;
+}
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.btn-primary {
+  background: var(--gold);
+  color: #0A0A0A;
+  border: none;
+  padding: 14px 32px;
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--gold-light); }
+.btn-ghost {
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold);
+  padding: 13px 32px;
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+.hero-stats {
+  position: absolute;
+  bottom: 3rem;
+  right: 6vw;
+  display: flex;
+  gap: 2.5rem;
+  z-index: 2;
+}
+.stat-box { text-align: right; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  margin-top: 4px;
+}
+
+/* TICKER */
+.ticker {
+  background: var(--gold);
+  color: #0A0A0A;
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-block;
+  animation: ticker 28s linear infinite;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.ticker-track span { padding: 0 3rem; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+section { padding: 6rem 6vw; }
+.section-tag {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+.section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 72px);
+  letter-spacing: 1px;
+  line-height: 0.95;
+  color: var(--white);
+}
+h2 em { color: var(--gold); font-style: normal; }
+
+/* INTRO */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.intro-body {
+  font-size: 16px;
+  color: rgba(245,240,232,0.65);
+  line-height: 1.9;
+  margin-top: 2rem;
+}
+.intro-body strong { color: var(--gold); font-weight: 600; }
+.cert-badges { display: flex; gap: 16px; margin-top: 2.5rem; flex-wrap: wrap; }
+.badge {
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 10px 20px;
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.intro-right { padding-top: 4rem; }
+.core-values { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.core-values li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-condensed);
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: rgba(245,240,232,0.5);
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid rgba(201,168,76,0.1);
+}
+.core-values li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  flex-shrink: 0;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* SERVICES */
+.services { background: #111111; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  margin-top: 4rem;
+  border: 1px solid rgba(201,168,76,0.12);
+}
+.service-card {
+  background: #181818;
+  padding: 2rem;
+  border: 1px solid rgba(201,168,76,0.08);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { background: #222222; border-color: rgba(201,168,76,0.2); }
+.svc-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.svc-title {
+  font-family: var(--font-condensed);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.svc-desc {
+  font-size: 14px;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.7;
+}
+
+/* WHY */
+.why { background: #0A0A0A; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.why-card {
+  position: relative;
+  padding: 2rem 1.5rem;
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+}
+.why-num {
+  font-family: var(--font-display);
+  font-size: 64px;
+  color: rgba(201,168,76,0.08);
+  position: absolute;
+  top: -8px; right: 8px;
+  line-height: 1;
+}
+.why-title {
+  font-family: var(--font-condensed);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.why-text { font-size: 14px; color: rgba(245,240,232,0.5); line-height: 1.7; }
+
+/* SAFETY */
+.safety { background: #111111; }
+.safety-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+.safety-steps { display: flex; flex-direction: column; gap: 0; }
+.safety-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 0.5px solid rgba(201,168,76,0.1);
+  align-items: start;
+}
+.step-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--gold);
+  line-height: 1;
+}
+.step-title {
+  font-family: var(--font-condensed);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.step-desc { font-size: 13px; color: rgba(245,240,232,0.45); line-height: 1.6; }
+.safety-kpi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.kpi-box {
+  background: #222222;
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 1.5rem;
+  text-align: center;
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 52px;
+  color: var(--gold);
+  line-height: 1;
+}
+.kpi-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-top: 6px;
+  display: block;
+}
+.quote-block {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--gold);
+  padding: 1.5rem 2rem;
+  background: rgba(201,168,76,0.04);
+  margin-top: 1rem;
+}
+.quote-block p {
+  font-size: 15px;
+  color: rgba(245,240,232,0.7);
+  font-style: italic;
+  line-height: 1.8;
+}
+.quote-block cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* INDUSTRIES */
+.industries { background: #0A0A0A; }
+.industries-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 4rem;
+}
+.ind-pill {
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 1rem 1.25rem;
+  font-family: var(--font-condensed);
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.6);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s;
+}
+.ind-pill:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }
+.ind-dot { width: 6px; height: 6px; background: var(--gold); flex-shrink: 0; }
+
+/* CONTACT */
+.contact { background: #111111; position: relative; overflow: hidden; }
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.contact-items { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
+.contact-item { display: flex; align-items: flex-start; gap: 1.25rem; }
+.c-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.c-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.35); margin-bottom: 4px; }
+.c-value { font-family: var(--font-condensed); font-size: 18px; color: var(--white); letter-spacing: 0.5px; }
+.c-value a { color: var(--gold); text-decoration: none; }
+.c-value a:hover { text-decoration: underline; }
+
+/* FOOTER */
+footer {
+  background: #0A0A0A;
+  border-top: 1px solid rgba(201,168,76,0.12);
+  padding: 2rem 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand { font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; color: var(--white); }
+.footer-brand span { color: var(--gold); }
+.footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.footer-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 12px; color: rgba(245,240,232,0.2); letter-spacing: 1px; }
+
+/* ANIMATIONS */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .intro, .safety-inner, .contact-inner { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+  .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+  .intro-right { padding-top: 0; }
+}
+
+@media print {
+  body::before { display: none; }
+  .ticker { display: none; }
+  .fade-up { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <p class="hero-tag">ISNetworld Certified &nbsp;·&nbsp; Avetta Approved &nbsp;·&nbsp; Est. Houston, TX</p>
+  <h1>
+    INFINITE
+    <span>FIELD</span>
+    SERVICES
+  </h1>
+  <p class="hero-sub">Precision welding and metal fabrication for mission-critical industrial environments — delivered safely across all 48 continental states.</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="mailto:info@infinitefieldservices.net">Request a Bid</a>
+    <a class="btn-ghost" href="https://www.infinitefieldservices.net" target="_blank">www.infinitefieldservices.net</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Years Combined<br>Experience</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">48</div>
+      <div class="stat-label">States<br>Served</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Safety<br>Compliant</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Precision Welding</span><span>Metal Fabrication</span><span>Oil &amp; Gas</span>
+    <span>Aerospace</span><span>Petrochemical</span><span>Data Centers</span>
+    <span>Semiconductors</span><span>Marine</span><span>Refineries</span>
+    <span>ISNetworld Certified</span><span>Avetta Approved</span><span>48 States</span>
+    <span>Precision Welding</span><span>Metal Fabrication</span><span>Oil &amp; Gas</span>
+    <span>Aerospace</span><span>Petrochemical</span><span>Data Centers</span>
+    <span>Semiconductors</span><span>Marine</span><span>Refineries</span>
+    <span>ISNetworld Certified</span><span>Avetta Approved</span><span>48 States</span>
+  </div>
+</div>
+
+<!-- COMPANY OVERVIEW -->
+<section style="background:#0A0A0A;">
+  <div class="intro fade-up">
+    <div>
+      <p class="section-tag">Company Overview</p>
+      <h2>BUILT ON<br><em>PRECISION</em><br>&amp; TRUST</h2>
+      <p class="intro-body">
+        Founded on the principles of quality and reliability, <strong>Infinite Field Services, LLC</strong> is a premier specialty welding, metal fabrication, and comprehensive field solutions provider. Our founders bring <strong>over 40 years of combined experience</strong> executing large-scale, complex projects in the most demanding industrial environments in the country.
+        <br><br>
+        We operate across all 48 continental US states — rapidly mobilizing elite crews wherever our clients need us most. Every project is delivered with an uncompromising commitment to safety, craftsmanship, and zero-defect execution.
+      </p>
+      <div class="cert-badges">
+        <div class="badge">ISNetworld Certified</div>
+        <div class="badge">Avetta Approved</div>
+      </div>
+    </div>
+    <div class="intro-right">
+      <p class="section-tag">Our Core Values</p>
+      <ul class="core-values">
+        <li>Safety First</li>
+        <li>Integrity in All We Do</li>
+        <li>Excellence Without Exception</li>
+        <li>Leadership at Every Level</li>
+        <li>Innovation Forward</li>
+      </ul>
+      <div style="margin-top:2.5rem;padding:1.5rem;border:1px solid rgba(201,168,76,0.15);background:rgba(201,168,76,0.03)">
+        <p style="font-size:13px;color:rgba(245,240,232,0.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem">Our Mission</p>
+        <p style="font-size:16px;color:rgba(245,240,232,0.75);line-height:1.7">To be the best welding and metal fabrication company in Texas — and a pillar of our economy, community, and industry for generations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <p class="section-tag fade-up">Core Capabilities</p>
+  <h2 class="fade-up">WHAT WE<br><em>DELIVER</em></h2>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="svc-num">01</div>
+      <div class="svc-title">Specialty Welding</div>
+      <p class="svc-desc">High-purity, precision, and complex alloy welding tailored to stringent industry codes. Our certified welders qualify to your specific requirements — ASME, AWS, API, and beyond.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">02</div>
+      <div class="svc-title">Industrial Metal Fabrication</div>
+      <p class="svc-desc">Custom fabrication for the industrial, petrochemical, energy, and marine markets — from heavy structural components to precision assemblies with tight tolerances.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">03</div>
+      <div class="svc-title">Data Centers &amp; Semiconductor Plants</div>
+      <p class="svc-desc">Structural steel welding, custom fabrication, and mechanical piping for mission-critical, high-tech infrastructure and cleanroom environments where zero defects is the standard.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">04</div>
+      <div class="svc-title">Refineries &amp; Petrochemical</div>
+      <p class="svc-desc">Full-service provider for large, complex plant projects, turnarounds, and manufacturing facility upgrades — executed with minimal operational downtime.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">05</div>
+      <div class="svc-title">Oil, Gas &amp; Pipeline</div>
+      <p class="svc-desc">Strategic equipment fabrication and pipeline welding spanning multiple energy sectors. Your single-source partner for value-added solutions across the continental U.S.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">06</div>
+      <div class="svc-title">Aerospace Fabrication</div>
+      <p class="svc-desc">Design and fabrication of critical metal structures and precision parts meeting the most demanding tolerances and aerospace quality standards.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">07</div>
+      <div class="svc-title">Capacity Solutions</div>
+      <p class="svc-desc">We supply highly skilled welders, plate fitters, pipefitters, and specialized technical crafts to meet peak production demands at any scale, anywhere in the U.S.</p>
+    </div>
+    <div class="service-card" style="background:rgba(201,168,76,0.05);border-color:rgba(201,168,76,0.2)">
+      <div class="svc-num">08</div>
+      <div class="svc-title" style="color:#F5F0E8;">Nationwide Mobilization</div>
+      <p class="svc-desc">From Houston to any job site in the lower 48 — we mobilize fast, staff smart, and integrate seamlessly with your project management and safety protocols.</p>
+      <div style="margin-top:1.5rem;">
+        <a href="mailto:info@infinitefieldservices.net" class="btn-primary" style="font-size:12px;padding:10px 20px;">Get a Quote &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IFS -->
+<section class="why">
+  <p class="section-tag fade-up">The Infinite Advantage</p>
+  <h2 class="fade-up">WHY CHOOSE<br><em>INFINITE</em></h2>
+  <div class="why-grid fade-up">
+    <div class="why-card">
+      <div class="why-num">I</div>
+      <div class="why-title">Zero-Defect Culture</div>
+      <p class="why-text">Unwavering commitment to quality assurance, precision, and first-time-right execution. We don't rework — we do it right the first time.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">II</div>
+      <div class="why-title">Nationwide Reach</div>
+      <p class="why-text">Rapid mobilization and deployment of certified crews across all 48 continental U.S. states — wherever your critical project demands.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">III</div>
+      <div class="why-title">Specialized Expertise</div>
+      <p class="why-text">High-purity and complex alloy welding for the most demanding critical infrastructure environments — from semiconductor fabs to offshore platforms.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">IV</div>
+      <div class="why-title">Uncompromising Safety</div>
+      <p class="why-text">Impeccable safety records backed by rigorous internal protocols, continuous crew training, and dual third-party verification through ISNetworld and Avetta.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">V</div>
+      <div class="why-title">40+ Years Experience</div>
+      <p class="why-text">Founders with deep expertise across industrial, energy, and high-tech sectors — leading complex projects others turn down.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">VI</div>
+      <div class="why-title">Technology-Forward</div>
+      <p class="why-text">Integrating modern weld tracking, digital reporting, and project management tools to give clients full transparency and accountability on every job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safety">
+  <p class="section-tag fade-up">Safety Framework</p>
+  <h2 class="fade-up">SAFETY IS<br>OUR<em> PROMISE</em></h2>
+  <div class="safety-inner">
+    <div class="fade-up">
+      <div class="safety-steps">
+        <div class="safety-step">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Pre-Task Planning &amp; JHA</div>
+            <p class="step-desc">Every project begins with a comprehensive Job Hazard Analysis and pre-task safety plan — no exceptions, no shortcuts.</p>
+          </div>
+        </div>
+        <div class="safety-step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Site-Specific Hazard Training</div>
+            <p class="step-desc">Each crew member receives site-specific orientation before work begins — covering unique environmental and operational hazards.</p>
+          </div>
+        </div>
+        <div class="safety-step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Daily Safety Briefings</div>
+            <p class="step-desc">Mandatory morning meetings on every project site — reinforcing protocol, addressing new risks, and keeping our zero-incident standard alive.</p>
+          </div>
+        </div>
+        <div class="safety-step">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Third-Party Verification</div>
+            <p class="step-desc">100% compliant with ISNetworld and Avetta — two of the most rigorous contractor management platforms in the industry.</p>
+          </div>
+        </div>
+        <div class="safety-step">
+          <div class="step-num">05</div>
+          <div>
+            <div class="step-title">Continuous Competency Checks</div>
+            <p class="step-desc">Ongoing crew qualification updates ensure every welder and fitter performs at peak certified skill levels at all times.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="safety-kpi">
+        <div class="kpi-box">
+          <div class="kpi-val">100%</div>
+          <span class="kpi-label">ISNetworld &amp;<br>Avetta Compliant</span>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">0</div>
+          <span class="kpi-label">Tolerance for<br>Safety Shortcuts</span>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">48</div>
+          <span class="kpi-label">States<br>Served</span>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">40+</div>
+          <span class="kpi-label">Years Combined<br>Experience</span>
+        </div>
+        <div class="quote-block">
+          <p>"We believe every worker has the right to return home safely. Safety is not just our policy — it is our promise to every client, partner, and employee."</p>
+          <cite>— Infinite Field Services Leadership</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries">
+  <p class="section-tag fade-up">Markets We Serve</p>
+  <h2 class="fade-up">INDUSTRIES<br><em>SERVED</em></h2>
+  <div class="industries-wrap fade-up">
+    <div class="ind-pill"><span class="ind-dot"></span>Oil &amp; Gas</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Petrochemical</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Data Centers</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Semiconductors</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Aerospace</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Marine</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Refineries</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Manufacturing</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Energy</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Construction</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Pipeline</div>
+    <div class="ind-pill"><span class="ind-dot"></span>Infrastructure</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <div>
+      <p class="section-tag fade-up">Ready to Partner?</p>
+      <h2 class="fade-up">LET'S BUILD<br><em>SOMETHING</em><br>GREAT</h2>
+      <p style="margin-top:1.5rem;font-size:16px;color:rgba(245,240,232,0.5);line-height:1.8;max-width:440px" class="fade-up">
+        We mobilize fast, deliver safely, and exceed expectations. Contact us today to discuss your next critical project — from a single fabrication run to a full nationwide deployment.
+      </p>
+      <div style="margin-top:2.5rem;display:flex;gap:12px;flex-wrap:wrap;" class="fade-up">
+        <a class="btn-primary" href="mailto:info@infinitefieldservices.net">Send a Message</a>
+        <a class="btn-ghost" href="https://www.infinitefieldservices.net" target="_blank">Visit Website</a>
+      </div>
+    </div>
+    <div class="contact-items fade-up">
+      <div class="contact-item">
+        <div class="c-icon">&#128222;</div>
+        <div>
+          <div class="c-label">Phone</div>
+          <div class="c-value"><a href="tel:3465241629">346.524.1629</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">&#9993;</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-value"><a href="mailto:info@infinitefieldservices.net">info@infinitefieldservices.net</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">&#127760;</div>
+        <div>
+          <div class="c-label">Website</div>
+          <div class="c-value"><a href="https://www.infinitefieldservices.net" target="_blank">www.infinitefieldservices.net</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">&#128205;</div>
+        <div>
+          <div class="c-label">Headquarters</div>
+          <div class="c-value">Houston, Texas</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">&#128205;</div>
+        <div>
+          <div class="c-label">Branch Office</div>
+          <div class="c-value">McAllen, Texas</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">&#128506;</div>
+        <div>
+          <div class="c-label">Service Area</div>
+          <div class="c-value">All 48 Continental States</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">INFINITE <span>FIELD SERVICES</span></div>
+    <div class="footer-copy">LLC &nbsp;&#183;&nbsp; Contractors &amp; Suppliers &nbsp;&#183;&nbsp; Specialty Welding &amp; Fabrication</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.infinitefieldservices.net" target="_blank">Website</a>
+    <a href="mailto:info@infinitefieldservices.net">Email</a>
+    <a href="tel:3465241629">346.524.1629</a>
+  </div>
+  <div class="footer-copy">&copy; 2021 Infinite Field Services, LLC. All rights reserved.</div>
+</footer>
+
+<script>
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+</html>
